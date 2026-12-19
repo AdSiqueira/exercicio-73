@@ -22,8 +22,7 @@ def pipeline():
         linhas = []
         for registro in dados["results"]:
             dia = datetime.strptime(registro["time"], "%Y%m%d").date().isoformat()
-            quantidade = int(registro["count"])
-            linhas.append({"dia": dia, "quantidade": quantidade})
+            linhas.append({"dia": dia, "quantidade": registro["count"]})
         return linhas
 
     @task
